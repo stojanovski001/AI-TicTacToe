@@ -20,11 +20,11 @@ def play(model, device):
     done = False
 
     print("Positions are numbered as follows:")
-    print("0 | 1 | 2")
+    print("1 | 2 | 3")
     print("---------")
-    print("3 | 4 | 5")
+    print("4 | 5 | 6")
     print("---------")
-    print("6 | 7 | 8")
+    print("7 | 8 | 9")
     print("\nYou are 'O' and the AI is 'X'. Good luck!\n")
 
     while not done:
@@ -50,13 +50,14 @@ def play(model, device):
         valid_move = False
         while not valid_move:
             try:
-                user_action = int(input("Your move (0-8): "))
-                if user_action in game.available_actions():
+                user_input = int(input("Your move (1-9): "))
+                user_action = user_input - 1  # Convert 1-9 to 0-8
+                if 0 <= user_action <= 8 and user_action in game.available_actions():
                     valid_move = True
                 else:
                     print("Invalid move. Try again.")
             except:
-                print("Please enter a number between 0 and 8.")
+                print("Please enter a number between 1 and 9.")
         _, reward, done = game.step(user_action, -1)
         state = torch.FloatTensor(game.board.copy()).to(device)
         print_board(game.board)
