@@ -13,8 +13,8 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 print(f'Using device: {device}')
 
 if __name__ == "__main__":
-    model_path = 'tic_tac_toe_model_v2.pth'
-
+    model_path = 'tic_tac_toe_model_v3.pth'
+    print(model_path)
     if os.path.exists(model_path):
         choice = input("A trained model exists. Do you want to retrain it? (y/n): ").strip().lower()
         if choice == 'y':

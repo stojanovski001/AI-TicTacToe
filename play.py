@@ -19,13 +19,19 @@ def play(model, device):
     state = torch.FloatTensor(game.reset()).to(device)
     done = False
 
-    print("Positions are numbered as follows:")
-    print("1 | 2 | 3")
+    print("Positions are numbered like a numpad:")
+    print("7 | 8 | 9")
     print("---------")
     print("4 | 5 | 6")
     print("---------")
-    print("7 | 8 | 9")
+    print("1 | 2 | 3")
     print("\nYou are 'O' and the AI is 'X'. Good luck!\n")
+
+    # Numpad mapping: user input -> board index
+    # 7,8,9 -> 0,1,2 (top row)
+    # 4,5,6 -> 3,4,5 (middle row)
+    # 1,2,3 -> 6,7,8 (bottom row)
+    numpad_to_board = {7: 0, 8: 1, 9: 2, 4: 3, 5: 4, 6: 5, 1: 6, 2: 7, 3: 8}
 
     while not done:
         # AI's turn
@@ -50,14 +56,17 @@ def play(model, device):
         valid_move = False
         while not valid_move:
             try:
-                user_input = int(input("Your move (1-9): "))
-                user_action = user_input - 1  # Convert 1-9 to 0-8
-                if 0 <= user_action <= 8 and user_action in game.available_actions():
-                    valid_move = True
+                user_input = int(input("Your move (1-9 numpad): "))
+                if user_input in numpad_to_board:
+                    user_action = numpad_to_board[user_input]
+                    if user_action in game.available_actions():
+                        valid_move = True
+                    else:
+                        print("That spot is taken. Try again.")
                 else:
-                    print("Invalid move. Try again.")
+                    print("Invalid input. Use 1-9 like a numpad.")
             except:
-                print("Please enter a number between 1 and 9.")
+                print("Please enter a number 1-9.")
         _, reward, done = game.step(user_action, -1)
         state = torch.FloatTensor(game.board.copy()).to(device)
         print_board(game.board)
